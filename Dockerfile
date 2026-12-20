@@ -25,6 +25,17 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# Railway only passes service variables into a Dockerfile build when declared as ARG.
+# `next build` prerenders pages that initialise Payload, which needs these at build time.
+ARG PAYLOAD_SECRET
+ARG DATABASE_URL
+ARG NEXT_PUBLIC_SERVER_URL
+ARG R2_ACCESS_KEY_ID
+ARG R2_BUCKET
+ARG R2_ENDPOINT
+ARG R2_PUBLIC_URL
+ARG R2_SECRET_ACCESS_KEY
+
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
