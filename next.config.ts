@@ -21,6 +21,7 @@ const r2Hostname = process.env.R2_PUBLIC_URL
   : undefined
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
     localPatterns: [
       {
